@@ -39,10 +39,16 @@ up: create-kind init install
 down: delete-kind
 	@ rm -rf temp
 
+stop:
+	@ ./scripts/stop-kind.sh
+
+start:
+	@ ./scripts/start-kind.sh
+
 smoke:
 	@ ./scripts/smoke.sh
 
 cats:
 	@ ./scripts/cats.sh
 
-.PHONY: install login create-kind delete-kind up down create-org bootstrap bootstrap-complete smoke cats
+.PHONY: install login create-kind delete-kind up down stop start create-org bootstrap bootstrap-complete smoke cats

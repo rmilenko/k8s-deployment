@@ -37,6 +37,8 @@ make login      # wait for the API, then cf login as ccadmin
 make bootstrap  # create test org/space, set feature flags, upload core buildpacks
 make smoke      # run smoke tests
 make cats       # run CF Acceptance Tests
+make stop       # stop the KinD cluster, keeping its data
+make start      # start a stopped KinD cluster again
 make down       # delete the KinD cluster and remove temp/
 ```
 
