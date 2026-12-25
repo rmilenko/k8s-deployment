@@ -5,7 +5,11 @@ services:
     restart: always
     privileged: true
     networks:
-      - kind
+      kind:
+        # Use this name instead of the IP in the "share" of NFS services: the IP can change on every
+        # restart, and it cannot be pinned here as the subnet of the kind network differs per machine.
+        aliases:
+          - nfs-server
     environment:
       NFS_EXPORT_0: /exports *(rw,sync,no_subtree_check,fsid=0,no_root_squash)
     volumes:

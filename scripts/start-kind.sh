@@ -44,7 +44,7 @@ start_by_label "com.docker.compose.project=cloud-provider"
 echo "Waiting for the Kubernetes API..."
 for _ in $(seq 60); do
   if docker exec cfk8s-control-plane kubectl --kubeconfig /etc/kubernetes/admin.conf get --raw /readyz >/dev/null 2>&1; then
-    echo "Kubernetes API is ready. Cloud Foundry may need a few more minutes to recover."
+    echo "Kubernetes API is ready. Cloud Foundry usually needs another 5-10 minutes to recover."
     exit 0
   fi
   sleep 2
